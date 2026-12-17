@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import Services from './components/Services';
 import LanguageAcademy from './components/LanguageAcademy';
 import ArrivalAssistance from './components/ArrivalAssistance';
+import SuccessStories from './components/SuccessStories';
 import EnquiryWizard from './components/EnquiryWizard';
 import Careers from './components/Careers';
 import AdminDashboard from './components/AdminDashboard';
@@ -16,6 +17,11 @@ export default function App() {
   const [currentView, setCurrentView] = useState<'public' | 'careers' | 'admin'>('public');
   const [adminUser, setAdminUser] = useState<{ username: string; role: string } | null>(null);
   const [isMaintenanceMode, setIsMaintenanceMode] = useState(false);
+  const [preselectedPathway, setPreselectedPathway] = useState<{
+    service: string;
+    languageCourse?: string;
+    nonce: number;
+  } | null>(null);
 
   // Poll or check maintenance status on mount
   useEffect(() => {
@@ -45,7 +51,13 @@ export default function App() {
         setCurrentView('careers');
       } else if (hash === '#admin') {
         setCurrentView('admin');
-      } else if (hash === '#services' || hash === '#academy' || hash === '#arrival' || hash === '#enquiry') {
+      } else if (
+        hash === '#services' ||
+        hash === '#academy' ||
+        hash === '#arrival' ||
+        hash === '#stories' ||
+        hash === '#enquiry'
+      ) {
         setCurrentView('public');
         const targetId = hash.replace('#', '');
         setTimeout(() => {
@@ -136,7 +148,16 @@ export default function App() {
           <Services />
           <LanguageAcademy />
           <ArrivalAssistance />
-          <EnquiryWizard />
+          <SuccessStories
+            onSelectPathway={(service, languageCourse) => {
+              setPreselectedPathway({
+                service,
+                languageCourse,
+                nonce: Date.now(),
+              });
+            }}
+          />
+          <EnquiryWizard preselectedPathway={preselectedPathway} />
         </main>
       )}
 

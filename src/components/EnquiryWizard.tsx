@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { secureFetch } from '../utils/secureApi';
 import { CheckCircle2, ArrowRight, ArrowLeft, Send, ShieldAlert, Sparkles, Smartphone, AlertCircle, Wrench } from 'lucide-react';
 import {
@@ -18,7 +18,17 @@ interface FormErrors {
   mainServices?: string;
 }
 
-export default function EnquiryWizard() {
+interface PreselectedPathway {
+  service: string;
+  languageCourse?: string;
+  nonce: number;
+}
+
+interface EnquiryWizardProps {
+  preselectedPathway?: PreselectedPathway | null;
+}
+
+export default function EnquiryWizard({ preselectedPathway }: EnquiryWizardProps = {}) {
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [generatedId, setGeneratedId] = useState('');
@@ -44,6 +54,19 @@ export default function EnquiryWizard() {
     consultationMethod: 'WhatsApp',
     additionalReqs: ''
   });
+
+  useEffect(() => {
+    if (!preselectedPathway) return;
+    setSubmitted(false);
+    setStep(1);
+    setFormData(prev => ({
+      ...prev,
+      mainServices: prev.mainServices.includes(preselectedPathway.service)
+        ? prev.mainServices
+        : [...prev.mainServices, preselectedPathway.service],
+      languageCourse: preselectedPathway.languageCourse || prev.languageCourse,
+    }));
+  }, [preselectedPathway]);
 
   const mainServiceOptions = [
     'Nurse Requirement in Germany',
@@ -355,6 +378,23 @@ export default function EnquiryWizard() {
               {/* STEP 1: Personal Info */}
               {step === 1 && (
                 <div className="space-y-6">
+                  {preselectedPathway && (
+                    <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 flex items-center justify-between gap-2 text-xs text-amber-900">
+                      <div className="flex items-center space-x-2">
+                        <Sparkles className="w-4 h-4 text-brand-gold flex-shrink-0" />
+                        <span>
+                          Pathway pre-selected from Success Stories:{' '}
+                          <strong>{preselectedPathway.service}</strong>
+                          {preselectedPathway.languageCourse
+                            ? ` (${preselectedPathway.languageCourse})`
+                            : ''}
+                        </span>
+                      </div>
+                      <span className="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                        Ready in Step 2
+                      </span>
+                    </div>
+                  )}
                   <div>
                     <h3 className="text-xl font-bold text-slate-900">Step 1 — Personal Information</h3>
                     <p className="text-slate-500 text-xs mt-1">Please provide your contact details so we can reach you.</p>

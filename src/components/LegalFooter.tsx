@@ -200,6 +200,20 @@ export default function LegalFooter({ onNavigate }: LegalFooterProps = {}) {
                 <button
                   onClick={() => {
                     if (onNavigate) {
+                      onNavigate("public", "stories");
+                    } else {
+                      window.location.hash = "stories";
+                    }
+                  }}
+                  className="hover:text-brand-gold transition text-left"
+                >
+                  Success Stories
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => {
+                    if (onNavigate) {
                       onNavigate("public", "enquiry");
                     } else {
                       window.location.hash = "enquiry";

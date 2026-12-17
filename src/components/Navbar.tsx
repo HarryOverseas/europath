@@ -67,7 +67,7 @@ export default function Navbar({
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8 text-sm font-medium">
+          <nav className="hidden md:flex items-center space-x-6 lg:space-x-7 text-sm font-medium">
             <button onClick={() => scrollToSection('services')} className="hover:text-brand-gold transition">
               Immigration Services
             </button>
@@ -76,6 +76,9 @@ export default function Navbar({
             </button>
             <button onClick={() => scrollToSection('arrival')} className="hover:text-brand-gold transition">
               Arrival Assistance
+            </button>
+            <button onClick={() => scrollToSection('stories')} className="hover:text-brand-gold transition">
+              Success Stories
             </button>
             <button onClick={() => scrollToSection('enquiry')} className="hover:text-brand-gold transition">
               Enquiry Form
@@ -220,6 +223,12 @@ export default function Navbar({
             className="block w-full text-left py-2 text-slate-300 hover:text-brand-gold font-medium"
           >
             Arrival Assistance
+          </button>
+          <button
+            onClick={() => scrollToSection('stories')}
+            className="block w-full text-left py-2 text-slate-300 hover:text-brand-gold font-medium"
+          >
+            Success Stories
           </button>
           <button
             onClick={() => scrollToSection('enquiry')}
